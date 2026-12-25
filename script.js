@@ -266,7 +266,10 @@ document.addEventListener('DOMContentLoaded', () => {
     confirm_copy_element.hidden = true;
 
     if (multiplier !== undefined) {
-      exponent_element.value = multiplier;
+      if (document.activeElement !== exponent_element) {
+        exponent_element.value = multiplier;
+      }
+
       error_exponent_element.hidden = true;
       exponent_element.classList.remove('mandatory');
       resizeExponent();
