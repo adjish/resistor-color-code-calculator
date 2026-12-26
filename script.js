@@ -236,12 +236,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const actualTolerance = bands === 3 ? 0.2 : tolerance;
       const showRange = actualTolerance !== undefined && number !== 0;
 
+      checkbox_element.hidden = !showRange;
+
       if (showRange) {
-        checkbox_element.hidden = false;
         delta = actualTolerance * number;
         result += ` ± ${actualTolerance * 100}%`;
-      } else {
-        checkbox_element.hidden = true;
       }
 
       if (bands === 6 && tcr !== undefined) {
