@@ -78,9 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dropdownElement.style.color = DARK_COLORS.has(color) ? 'white' : 'black';
     dropdownElement.classList.remove('mandatory');
 
-    if (bandElement) {
-      bandElement.style.backgroundColor = color;
-    }
+    bandElement.style.backgroundColor = color;
   }
 
   function buildToleranceOptions(list) {
@@ -102,13 +100,11 @@ document.addEventListener('DOMContentLoaded', () => {
     tcr = undefined;
     useNewTolerance = false;
     modeBackup = undefined;
-    minInput = 0.01;
-    resistanceFromTextInput = false;
     sameUnit = false;
     same_unit_checkbox_element.checked = false;
 
     [
-      bands_element, ...digit_elements, multiplier_element, tolerance_element, tcr_element,
+      ...digit_elements, multiplier_element, tolerance_element, tcr_element,
       ...band_elements, band_3_element, band_tolerance_element, band_tcr_element
     ].forEach(el => {
       el.style.backgroundColor = '';
@@ -294,15 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tolerance_element.selectedIndex = index;
 
-    if (index === 0) {
-      if (useNewTolerance && modeBackup !== undefined) {
-        tolerance_element.value = modeBackup;
-        modeBackup = undefined;
-        updateTolerance();
-        updateResult();
-        return;
-      }
+    if (index === 0 && useNewTolerance && modeBackup !== undefined) {
+      tolerance_element.value = modeBackup;
+      modeBackup = undefined;
+    }
 
+    if (tolerance_element.selectedIndex === 0) {
       tolerance_display_element.hidden = true;
       tolerance = undefined;
       tolerance_element.style.backgroundColor = '';
