@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     exponent_element.style.width = `${Math.max(exponent_element.value.length + 3, 4)}ch`;
   }
 
-  const DARK_COLORS = new Set(['Black', 'Brown', 'Red', 'Green', 'Blue', 'Grey']);
+  const DARK_COLORS = new Set(['Black', 'Brown', 'Green', 'Blue']);
 
   function changeColor(dropdownElement, bandElement, color) {
     dropdownElement.style.backgroundColor = color;
