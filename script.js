@@ -101,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
     useNewTolerance = false;
     modeBackup = undefined;
     sameUnit = false;
-    same_unit_checkbox_element.checked = false;
 
     [
       ...digit_elements, multiplier_element, tolerance_element, tcr_element,
